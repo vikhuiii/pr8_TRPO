@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Validation = System.Windows.Controls.Validation;
 
 namespace pr8
 {
@@ -45,10 +46,10 @@ namespace pr8
 
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (Validation.GetHasError(DatePickerBox) ||
-               Validation.GetHasError(TypeBox) ||
-               Validation.GetHasError(DurationBox) ||
-               Validation.GetHasError(LoadBox))
+            if (System.Windows.Controls.Validation.GetHasError(DatePickerBox) ||
+               System.Windows.Controls.Validation.GetHasError(TypeBox) ||
+               System.Windows.Controls.Validation.GetHasError(DurationBox) ||
+               System.Windows.Controls.Validation.GetHasError(LoadBox))
             {
                 MessageBox.Show("Исправь ошибки в полях (текст ошибки написан красным под полем)!", "Ошибка валидации", MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
@@ -59,6 +60,7 @@ namespace pr8
                 _workout.Type = selectedItem.Content.ToString();
             }
 
+
             if (!_isEdit)
             {
                 MainWindow.Workouts.Add(_workout); 
@@ -66,6 +68,12 @@ namespace pr8
 
             MainWindow.SaveData(); 
 
+            var mainWindow = Window.GetWindow(this) as MainWindow;
+            mainWindow?.MainFrame.Navigate(new main());
+        }
+
+        private void backBtn_Click(object sender, RoutedEventArgs e)
+        {
             var mainWindow = Window.GetWindow(this) as MainWindow;
             mainWindow?.MainFrame.Navigate(new main());
         }

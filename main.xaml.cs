@@ -13,25 +13,22 @@ using System.Windows.Shapes;
 
 namespace pr8
 {
-    public class Workout
-    {
-        public DateTime Date { get; set; }
-        public string Type { get; set; }
-        public int Time { get; set; }
-        public string Load { get; set; }
-        public string Description { get; set; }
-    }
+   
     public partial class main : Page
     {
         public main()
         {
             InitializeComponent();
             listWorkout.ItemsSource = MainWindow.Workouts;
+            UpdateCount();
         }
-
+        private void UpdateCount()
+        {
+            countText.Text = MainWindow.Workouts.Count.ToString();
+        }
         private void Button_Click(object sender, RoutedEventArgs e)
         {
-
+            (Window.GetWindow(this) as MainWindow)?.MainFrame.Navigate(new WorkoutPage(null));
         }
 
         private void editBtn_Click(object sender, RoutedEventArgs e)
@@ -51,7 +48,8 @@ namespace pr8
                 if (result == MessageBoxResult.Yes)
                 {
                     MainWindow.Workouts.Remove(selected); 
-                    MainWindow.SaveData(); 
+                    MainWindow.SaveData();
+                    UpdateCount();
                 }
             }
             else

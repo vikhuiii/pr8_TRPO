@@ -4,52 +4,53 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
       xmlns:local="clr-namespace:pr8"
+      xmlns:conv="clr-namespace:pr8.Converters"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
       Background="{StaticResource background}"
       Title="main">
-
+    <Page.Resources>
+        <conv:TimeConvert x:Key="timeConverter"/>
+    </Page.Resources>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <StackPanel Orientation="Horizontal">
-            <TextBlock Text="Тренировочный дневник"/>
-            <StackPanel Orientation="Horizontal" Margin="130 0 0 0">
+        <StackPanel Orientation="Horizontal" Background="{StaticResource dopColor}">
+            <TextBlock Text="Тренировочный дневник" Foreground="White" FontSize="24"/>
+            <StackPanel Orientation="Horizontal" Margin="10 0 0 0">
                 <Button Content="Записать тренировку" Click="Button_Click"/>
                 <Button x:Name="editBtn" Content="Изменить тренировку" Click="editBtn_Click"/>
                 <Button x:Name="deleteBtn" Content="Удалить тренировку" Click="deleteBtn_Click"/>
             </StackPanel>
         </StackPanel>
-        <ListView x:Name="listWorkout" Grid.Row="1" ItemsSource="{Binding Workout}" >
+        <ListView x:Name="listWorkout" Grid.Row="1" Background="White"
+                  BorderBrush="{StaticResource dopColor}" BorderThickness="1" Margin="0,15,0,15">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <DockPanel>
-                            <StackPanel DockPanel.Dock="Left">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="{Binding Type}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{Binding Load}"/>
-                            </StackPanel>
-                            <StackPanel>
-                                <TextBlock Text="{Binding Description}"/>
-                            </StackPanel>
+                    <Grid Margin="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="{Binding Type}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Load}"/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap"/>
                         </StackPanel>
-                        <StackPanel DockPanel.Dock="Right" >
-                            <TextBlock Text="{Binding Date}"/>
-                            <TextBlock Text="{Binding Time}"/>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Right" Margin="150 0 0 0">
+                            <TextBlock Text="{Binding Date, StringFormat=dd.MM.yyyy}"/>
+                            <TextBlock Text="{Binding Time, Converter={StaticResource timeConverter}, StringFormat={}{0:0.0} ч.}"/>
                         </StackPanel>
-                    </DockPanel>
+                    </Grid>
                 </DataTemplate>
-                    
             </ListView.ItemTemplate>
         </ListView>
         <StackPanel Orientation="Horizontal" Grid.Row="2">
             <TextBlock Text="Записано тренировок: "/>
-            <TextBlock Text="{Binding Count}"/>
+            <TextBlock x:Name="countText" Text="{Binding Count}"/>
         </StackPanel>
     </Grid>
 </Page>

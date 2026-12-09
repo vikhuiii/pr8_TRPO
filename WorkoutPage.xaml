@@ -11,8 +11,9 @@
    
 
     <Grid>
-        <StackPanel  HorizontalAlignment="Left">
-            <TextBlock x:Name="PageTitle" Text="Новая тренировка" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+        <StackPanel  HorizontalAlignment="Center">
+            <Button x:Name="backBtn" Content="Назад" Click="backBtn_Click" Width="50" Padding="0" Height="30" Margin="5"/>
+            <TextBlock x:Name="PageTitle" Text="Новая тренировка" FontSize="24" FontWeight="Bold" />
 
             <TextBlock Text="Дата тренировки:" />
             <DatePicker x:Name="DatePickerBox" >
@@ -34,31 +35,18 @@
 
             <TextBlock Text="Тип тренировки:" />
             <ComboBox x:Name="TypeBox" SelectedIndex="0">
-                <ComboBox.SelectedItem>
-                    <Binding Path="Type" UpdateSourceTrigger="PropertyChanged">
-                        <Binding.ValidationRules>
-                            <validators:Required/>
-                        </Binding.ValidationRules>
-                    </Binding>
-                </ComboBox.SelectedItem>
                 <ComboBoxItem Content="Силовая"/>
                 <ComboBoxItem Content="Кардио"/>
                 <ComboBoxItem Content="Функциональная"/>
                 <ComboBoxItem Content="Интервальная"/>
                 <ComboBoxItem Content="Восстановительная"/>
             </ComboBox>
-            <ItemsControl Foreground="Red" FontSize="12" ItemsSource="{Binding ElementName=TypeBox, Path=(Validation.Errors)}">
-                <ItemsControl.ItemTemplate>
-                    <DataTemplate>
-                        <TextBlock Text="{Binding ErrorContent}" TextWrapping="Wrap"/>
-                    </DataTemplate>
-                </ItemsControl.ItemTemplate>
-            </ItemsControl>
+
 
             <TextBlock Text="Продолжительность (мин):"/>
             <TextBox x:Name="DurationBox" >
                 <TextBox.Text>
-                    <Binding Path="DurationMinutes" UpdateSourceTrigger="PropertyChanged">
+                    <Binding Path="Time" UpdateSourceTrigger="PropertyChanged">
                         <Binding.ValidationRules>
                             <validators:Required/>
                             <validators:Number/>

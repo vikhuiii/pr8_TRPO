@@ -22,6 +22,7 @@ C:\pr\pr8\obj\Debug\net10.0-windows\pr8.GeneratedMSBuildEditorConfig.editorconfi
 C:\pr\pr8\obj\Debug\net10.0-windows\pr8.AssemblyInfoInputs.cache
 C:\pr\pr8\obj\Debug\net10.0-windows\pr8.AssemblyInfo.cs
 C:\pr\pr8\obj\Debug\net10.0-windows\pr8.csproj.CoreCompileInputs.cache
+C:\pr\pr8\obj\Debug\net10.0-windows\pr8.sourcelink.json
 C:\pr\pr8\obj\Debug\net10.0-windows\pr8.dll
 C:\pr\pr8\obj\Debug\net10.0-windows\refint\pr8.dll
 C:\pr\pr8\obj\Debug\net10.0-windows\pr8.pdb
